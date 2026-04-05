@@ -1,0 +1,15 @@
+.env
+*.db
+__pycache__/
+*.py[cod]
+.Python
+.venv/
+venv/
+node_modules/
+dist/
+*.pt
+runs/
+.DS_Store
+ml/datasets/
+ml/_demo_dataset/
+ml/runs/

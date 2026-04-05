@@ -37,7 +37,7 @@ function showView(hash: string): void {
   if (h === "events") void loadEventsTable();
   if (h === "alerts") void loadAlertsList();
   if (h === "settings") void loadSettings();
-  if (h === "analyze") void checkAnalyzeSection();
+  if (h === "cameras") void checkAnalyzeSection();
 }
 
 function loadGoogleMaps(): Promise<void> {
@@ -384,7 +384,7 @@ async function checkAnalyzeSection(): Promise<void> {
     if (!r.ready) {
       errBox.style.display = "block";
       errBox.innerHTML =
-        "<strong>Video analysis unavailable</strong> — OpenCV or Ultralytics is not installed on the server. Contact your admin.";
+        "<strong>Cameras — processing unavailable</strong> — OpenCV or Ultralytics is not installed on the server. Contact your admin.";
       form.style.display = "none";
     } else {
       errBox.style.display = "none";
@@ -532,7 +532,7 @@ function mountApp(): void {
       <div class="brand">Animal IDS</div>
       <nav class="nav">
         <a href="#map">Map</a>
-        <a href="#analyze">Video analyze</a>
+        <a href="#cameras">Cameras</a>
         <a href="#events">Events</a>
         <a href="#alerts">Alerts <span id="alert-badge" class="badge" data-count="0">0</span></a>
         <a href="#settings">Settings</a>
@@ -544,8 +544,8 @@ function mountApp(): void {
         <div id="map-canvas" class="map-wrap"></div>
         <p class="muted" style="margin-top:0.5rem">Cameras, zones, and live alert pulses (30s).</p>
       </section>
-      <section id="view-analyze" class="view">
-        <h2>Video analyze</h2>
+      <section id="view-cameras" class="view">
+        <h2>Cameras</h2>
         <div id="analyze-error" class="error-box" style="display:none"></div>
         <div id="analyze-form" style="display:none">
           <div class="form-grid" style="max-width:360px">

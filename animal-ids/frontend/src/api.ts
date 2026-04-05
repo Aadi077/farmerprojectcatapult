@@ -123,7 +123,7 @@ export async function analyzeVideo(file: File): Promise<AnalyzeResponse> {
   });
   const j = (await r.json()) as AnalyzeResponse & { error?: string; detail?: string };
   if (!r.ok) {
-    throw new Error(j.detail ?? j.error ?? "Video analysis failed");
+    throw new Error(j.detail ?? j.error ?? "Analysis failed");
   }
   return j as AnalyzeResponse;
 }

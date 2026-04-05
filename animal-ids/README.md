@@ -56,9 +56,9 @@ docker compose up --build
 - API: [http://localhost:8000](http://localhost:8000) (includes SPA when `dist` is mounted)
 - `cv_engine` posts mock detections to the backend every few seconds
 
-## Video analysis
+## Cameras (video upload)
 
-1. Open **Video analyze** in the UI (with the API running and OpenCV + Ultralytics installed on the server).
+1. Open **Cameras** in the UI (with the API running and OpenCV + Ultralytics installed on the server).
 2. Choose a short `.mp4` / `.mov` / similar clip and click **Analyze**.
 3. You should see a JSON-backed response with `animals[]` (species, confidence, frame index, time in seconds, bounding boxes), `total_frames_scanned`, `video_duration_seconds`, `model_weights`, and a non-empty `warnings` list describing sampling and filters.
 
